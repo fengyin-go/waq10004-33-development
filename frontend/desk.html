@@ -1,3 +1,63 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场路线图册</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场路线图册</h1><p>北岭步道 · 三段观察路线</p><button id="open">查看沿线剖面</button><section id="profile" aria-live="polite"></section></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场路线图册</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <style>
+      nav { padding: 10px 20px; background: #173c32; }
+      nav a { color: #d5e4db; font-size: 13px; }
+      code { font-family: "IBM Plex Mono", monospace; }
+    </style>
+    <style>
+      .desk-main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; }
+      .desk-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+      .desk-route-list { margin: 8px 0 0; padding-left: 22px; line-height: 1.9; }
+      .desk-muted { color: var(--muted); font-size: 13px; }
+      .desk-error { border-left: 4px solid #b42318; background: #fff4f2; border-radius: 8px; padding: 12px 14px; }
+      .desk-error strong { color: #b42318; }
+      .desk-reason { font-family: monospace; font-size: 12px; word-break: break-all; }
+      .desk-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 10px; }
+      .desk-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+      .desk-field input, .desk-field select { font: inherit; border: 1px solid #9eafa4; border-radius: 6px; padding: 7px 9px; min-width: 150px; }
+      .desk-seg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #edf1ee; }
+      .desk-seg:last-child { border-bottom: 0; }
+      .desk-badge { border-radius: 999px; padding: 2px 10px; font-size: 12px; background: #e6ede7; color: #344e40; }
+      .desk-badge.owned { background: #fdf0d5; color: #8a5a00; }
+      .desk-badge.done { background: #dcefe1; color: #175849; }
+      .desk-order { border: 1px dashed var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+      .desk-order code { font-size: 12px; }
+      .desk-stale { border-left: 4px solid #ab6e29; background: #fff8e8; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; font-size: 13px; }
+      .desk-loaded { color: #175849; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <nav><a href="/">返回工作台</a></nav>
+    <main class="desk-main">
+      <h1>现场路线图册</h1>
+      <p class="desk-muted">北岭步道 · 三段观察路线</p>
+
+      <section class="desk-card" id="route" data-testid="route-overview" aria-label="原路线">
+        <h2 style="font-size:18px;margin:0 0 6px">原路线：北岭步道</h2>
+        <p class="desk-muted" style="margin:0">路线编号 BL · 共 3 段 · 剖面编号 SOIL-0001 至 SOIL-0003</p>
+        <ol class="desk-route-list" data-testid="route-segments">
+          <li data-segment="1">北坡：116 至 238 米（剖面 SOIL-0001）</li>
+          <li data-segment="2">山脊：238 至 351 米（剖面 SOIL-0002）</li>
+          <li data-segment="3">东谷：351 至 127 米（剖面 SOIL-0003）</li>
+        </ol>
+      </section>
+
+      <section class="desk-card">
+        <div class="desk-actions" style="margin-top:0">
+          <button id="open" class="btn primary" type="button" data-testid="open-profile">查看沿线剖面</button>
+          <span id="load-state" class="desk-muted" data-testid="load-state">尚未查看沿线剖面</span>
+        </div>
+        <section id="profile" aria-live="polite" data-testid="profile" style="margin-top:12px"></section>
+      </section>
+
+      <section id="result" data-testid="result" hidden></section>
+    </main>
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>
